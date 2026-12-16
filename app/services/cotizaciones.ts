@@ -1,5 +1,5 @@
 import { API_COTIZACIONES } from '../constants/api';
-const REVALIDATE_SECONDS = 60;
+const REVALIDATE_SECONDS = 300;
 const TZ_BA = 'America/Argentina/Buenos_Aires';
 
 export interface MonedaData {

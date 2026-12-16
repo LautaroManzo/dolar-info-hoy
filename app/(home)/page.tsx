@@ -15,7 +15,7 @@ import OtrasMonedas from "@/app/components/otras-monedas";
 import StaleBanner from "@/app/components/stale-banner";
 import AnimateOnScroll from "@/app/components/animate-on-scroll";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   try {

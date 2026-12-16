@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { fetchAllDolars } from "@/app/services/dolar";
 import { createRateLimiter } from "@/app/utils/rate-limiter";
 
-export const revalidate = 60;
+export const revalidate = 300;
 
 const isRateLimited = createRateLimiter({ limit: 30, windowMs: 60_000, maxIps: 1000 });
 

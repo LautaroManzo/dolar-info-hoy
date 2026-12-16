@@ -44,7 +44,7 @@ npm run lint && npx tsc --noEmit && npm test
 
 | Fuente | Uso | Dónde |
 |---|---|---|
-| `dolarapi.com/v1/ambito/dolares` | Cotizaciones en tiempo real | `app/services/dolar.ts`, revalida cada 60s. `app/components/auto-refresh.tsx` llama `router.refresh()` cada 60s para actualizar los cards sin recargar la página. |
+| `dolarapi.com/v1/ambito/dolares` | Cotizaciones en tiempo real | `app/services/dolar.ts`, revalida cada 300s. `app/components/auto-refresh.tsx` llama `router.refresh()` cada 300s (solo con la pestaña visible) para actualizar los cards sin recargar la página. No bajar estos valores: con 60s el sitio superó el límite de ISR Writes de Vercel Hobby. |
 | `api.argentinadatos.com/v1/cotizaciones/dolares/{type}` | Histórico (hasta 365 días) | Cliente, caché localStorage con TTL 1 día via `app/hooks/useComparador.ts` |
 | Supabase (tabla `posts`) | Noticias/artículos | Server Components en `app/noticia/` |
 | Resend | Email del formulario de contacto | `POST /api/contact` |
@@ -53,7 +53,7 @@ npm run lint && npx tsc --noEmit && npm test
 
 | Ruta | Uso |
 |---|---|
-| `GET /api/dolares` | Proxy con cache server-side (revalidate 60s) para que Client Components accedan a cotizaciones sin importar servicios server |
+| `GET /api/dolares` | Proxy con cache server-side (revalidate 300s) para que Client Components accedan a cotizaciones sin importar servicios server |
 | `POST /api/contact` | Formulario de contacto con rate limit (3/IP/10min), honeypot y validación Zod |
 | `GET /api/cron/telegram` | Publica cotizaciones en canal de Telegram (@DolarInfoHoy). Protegido con `CRON_SECRET`. Ejecutado por Vercel Cron lunes a viernes a las 17hs Argentina |
 
@@ -64,7 +64,7 @@ npm run lint && npx tsc --noEmit && npm test
 
 **Decisiones no obvias:**
 - El histórico se cachea en localStorage (TTL 1 día) en lugar del servidor porque los datos pasados no cambian y reduce carga en una API gratuita. El hook incluye abort signal para cleanup al desmontar.
-- La homepage usa ISR con `revalidate = 60` — se regenera cada 60 segundos.
+- La homepage usa ISR con `revalidate = 300` — se regenera cada 5 minutos.
 - Si `dolarapi.com` cae, la app usa un memCache in-memory como fallback y muestra un banner `isStale`.
 - El cookie consent usa `useSyncExternalStore` para leer localStorage sin hydration mismatch.
 - El CSP incluye `'unsafe-eval'` solo en desarrollo (React lo necesita para debugging).

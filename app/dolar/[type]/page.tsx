@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import DolarTypePage from '@/app/components/DolarTypePage';
 import { DOLAR_PAGE_CONTENT } from '@/app/constants/dolarPageContent';
 
-export const revalidate = 60;
+export const revalidate = 300;
 export const dynamicParams = false;
 
 const VALID_TYPES = Object.keys(DOLAR_PAGE_CONTENT);

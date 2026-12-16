@@ -17,7 +17,7 @@ export interface FetchDolarsResult {
   isStale: boolean;
   staleAt?: string;
 }
-const REVALIDATE_SECONDS = 60;
+const REVALIDATE_SECONDS = 300;
 const TZ_BA = 'America/Argentina/Buenos_Aires';
 const FETCH_TIMEOUT_MS = 5000;
 
